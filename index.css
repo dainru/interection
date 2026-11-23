@@ -844,8 +844,7 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
-/* 사용자가 움직임 줄이기를 선택했다면
-   자동으로 움직이는 효과를 해제 */
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -875,32 +874,21 @@ a:focus-visible {
     }
 }
 
-.footer-info {
-    display: flex;
-    justify-content: space-between;
     align-items: flex-end;
-    gap: 24px;
-    padding-top: 24px;
-    border-top: 1px solid #f2eee4;
-    font-size: 12px;
-}
 
 .footer-info1 {
+    font-size: 8px;
     text-align: left;
 }
 
 .footer-info2 {
+    font-size: 8px;
     text-align: right;
 }
 
-.footer-info p {
-    max-width: 350px;
-    font-size: 11px;
-}
 
 
-/* [10] 태블릿 화면
-   화면 크기에 맞춰 사진과 글자의 크기 조절 */
+
 @media (min-width: 768px) and (max-width: 1023px) {
     header nav {
         gap: 16px;
@@ -1234,7 +1222,5 @@ a:focus-visible {
         display: block;
     }
 
-    .footer-info p {
-        margin-top: 20px;
-    }
+
 }
