@@ -1,7 +1,17 @@
 @media (min-width: 768px) and (max-width: 1023px) {
+
+    /* =========================================
+       [01] HEADER
+    ========================================= */
+
     header nav {
         gap: 16px;
     }
+
+
+    /* =========================================
+       COVER
+    ========================================= */
 
     .cover-film {
         font-size: 76px;
@@ -11,9 +21,28 @@
         font-size: 70px;
     }
 
+
+    /* =========================================
+       [03] SCENES IN COLOR.
+    ========================================= */
+
     .archive-column {
         width: 45%;
     }
+
+    /* 태블릿에서는 컬러 박스 안내 표시 */
+    .desktop-guide {
+        display: none;
+    }
+
+    .mobile-guide {
+        display: block;
+    }
+
+
+    /* =========================================
+       [03] SCENES IN COLOR IMAGE
+    ========================================= */
 
     .scene-image {
         height: 300px;
@@ -23,28 +52,71 @@
         font-size: 38px;
     }
 
-    /* 태블릿에서는 분석 설명을 조금 작게 표시 */
+
+    /* =========================================
+       [03] SCENES IN COLOR. PC 이미지 호버 분석
+    ========================================= */
+
+    /* 태블릿에서는 사진 위 분석 설명 숨김 */
     .scene-analysis {
-        padding: 18px;
-        gap: 10px;
+        display: none;
     }
 
-    .scene-analysis p {
-        font-size: 12px;
-    }
 
+    /* =========================================
+       [03] SCENES IN COLOR FILM LABEL
+    ========================================= */
+
+    /* 컬러 박스 안에 설명을 함께 배치 */
     .film-label {
-        padding: 12px;
-        gap: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .color-name {
+        flex: 1;
     }
 
     .note-number {
         font-size: 8px;
+        white-space: nowrap;
     }
+
+
+    /* =========================================
+       [03] SCENES IN COLOR MOBILE COLOR DESCRIPTION
+    ========================================= */
+
+    /* 6가지 컬러 설명을 항상 표시 */
+    .mobile-color-description {
+        display: block;
+        width: 100%;
+        flex-basis: 100%;
+        margin-top: 6px;
+        padding: 0;
+        border: none;
+        color: #c6cebf;
+        font-size: 12px;
+        line-height: 1.7;
+        word-break: keep-all;
+    }
+
+
+    /* =========================================
+       [04] READ THE COLORS
+    ========================================= */
 
     .study-heading h2 {
         font-size: 80px;
     }
+
+
+    /* =========================================
+       [04] READ THE COLORS 원형 이미지
+    ========================================= */
 
     .study-photo {
         width: 175px;
@@ -54,6 +126,11 @@
         height: 175px;
     }
 
+
+    /* =========================================
+       [04] READ THE COLORS STUDY COPY
+    ========================================= */
+
     .study-copy h3 {
         font-size: 28px;
     }
@@ -62,9 +139,19 @@
         font-size: 16px;
     }
 
+
+    /* =========================================
+       [04] READ THE COLORS 리본
+    ========================================= */
+
     .ribbon span {
         font-size: 76px;
     }
+
+
+    /* =========================================
+       [05] FIVE SIGNATURES
+    ========================================= */
 
     .index-list {
         gap: 16px;
@@ -74,4 +161,46 @@
         width: 115px;
         height: 115px;
     }
+
+
+    /* =========================================
+       [06] FOOTER
+    ========================================= */
+
+    /* 하단 정보 좌우 정렬 */
+    footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 12px;
+        padding: 44px 6% 30px;
+    }
+
+    footer h2 {
+        grid-column: 1 / -1;
+        font-size: 52px;
+        letter-spacing: -3px;
+    }
+
+    /* 사용하지 않는 빈 링크 영역 숨김 */
+    .footer-links {
+        display: none;
+    }
+
+    .footer-info1,
+    .footer-info2 {
+        margin-top: 85px;
+        font-size: 8px;
+        align-self: end;
+    }
+
+    .footer-info1 {
+        grid-column: 1;
+        text-align: left;
+    }
+
+    .footer-info2 {
+        grid-column: 2;
+        text-align: right;
+    }
+
 }
