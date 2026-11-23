@@ -1,18 +1,17 @@
 /* [01] 공통 설정
-   수업 예시의 font-family, margin, padding, box-sizing 사용.
-   *는 모든 요소를 뜻하며 padding과 border가 너비 안에 포함되도록 설정합니다. */
+   모든 요소의 크기 계산과 기본 여백을 맞췄다. */
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background-color: #101310;
+    background-color: #161515;
     color: #f2eee4;
     font-family: "DM Sans", "Noto Sans KR", sans-serif;
 }
 
-/* 페이지 내부 링크를 눌렀을 때 해당 위치로 부드럽게 이동 */
+/* 메뉴를 누르면 해당 영역으로 부드럽게 이동 */
 html {
     scroll-behavior: smooth;
 }
@@ -27,13 +26,11 @@ p {
 
 a {
     color: inherit;
-    /* 부모 요소의 글자색을 그대로 사용 */
     text-decoration: none;
 }
 
 img {
     display: block;
-    /* 이미지 아래에 생기는 작은 빈틈 제거 */
     width: 100%;
 }
 
@@ -43,7 +40,9 @@ p {
     word-break: keep-all;
 }
 
-/* [02] 머리말: 수업 예시처럼 flex로 로고와 메뉴를 양끝에 배치 */
+
+/* [02] HEADER
+   로고와 메뉴를 양쪽 끝에 배치 */
 header {
     display: flex;
     justify-content: space-between;
@@ -80,13 +79,15 @@ main {
     margin: 0 auto;
 }
 
-/* [03] 표지 배경
-   linear-gradient와 사진을 겹쳐 글자가 잘 읽히도록 어두운 막을 만듭니다.
-   cover는 빈 공간 없이 채우며, 사진 일부가 잘릴 수 있습니다. */
+
+/* [03] COVER
+   사진 위에 그라디언트를 겹쳐 글자가 잘 보이도록 했다. */
 .cover {
     height: 690px;
     padding: 45px 5%;
-    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6)), url("images/teal.jpg");
+    background-image: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.6)), url("images/teal.jpg");
     background-size: cover;
     background-position: center;
 }
@@ -127,17 +128,19 @@ main {
 }
 
 .cover-color strong {
-    color: #efbd5e;
+    color: #ab0000;
 }
 
 .cover-caption {
-    margin-top: 40px;
+    margin-top: 70px;
     font-size: 11px;
     letter-spacing: 1px;
     text-align: right;
 }
 
-/* [04] 섹션 공통 제목: 제목과 안내를 가로로 나란히 배치 */
+
+/* [04] 섹션 제목
+   제목과 안내 문구를 양옆으로 배치 */
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -146,6 +149,8 @@ main {
     margin-bottom: 40px;
 }
 
+
+/* [05] THE FILM IN NUMBERS */
 .about {
     padding: 76px 6%;
     background-color: #f7f5ef;
@@ -194,10 +199,11 @@ main {
     width: 130px;
     height: 78px;
     object-fit: cover;
-    /* img 태그의 비율을 유지하며 지정한 상자 안에 채움 */
 }
 
-/* [05] 장면 아카이브. 두 열의 너비와 오른쪽 여백으로 엇갈린 배치 구현 */
+
+/* [06] SCENES IN COLOR
+   사진을 두 열로 나누고 오른쪽 열을 내려 엇갈리게 배치 */
 .archive {
     padding: 110px 5% 120px;
 }
@@ -226,33 +232,40 @@ main {
     display: flex;
     justify-content: space-between;
     position: relative;
-    /* absolute 장식 글자의 위치 기준 */
 }
 
 .archive-column {
     width: 41%;
     position: relative;
     z-index: 1;
-    /* 장식 글자보다 사진과 설명이 위에 나타남 */
 }
 
 .right-column {
     padding-top: 120px;
 }
 
+/* 두 사진 열 사이에 세로 글자를 배치하고
+   시작점을 기준으로 왼쪽 정렬 */
 .archive-word {
     position: absolute;
-    top: 260px;
-    left: 47%;
-    width: 1420px;
-    transform: rotate(90deg);
-    transform-origin: left top;
+    top: 20%;
+    left: 50%;
+
+    /* 세로 방향으로 글자를 배치 */
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+
+    /* 두 열 사이의 가로 중앙만 맞춤 */
+    transform: translateX(-50%);
+
+    text-align: left;
+    width: max-content;
+
     color: #272d28;
-    font-size: 125px;
+    font-size: 170px;
     font-weight: 900;
     letter-spacing: -4px;
     white-space: nowrap;
-    /* 장식 글자가 자동으로 줄바꿈되지 않도록 설정 */
     pointer-events: none;
 }
 
@@ -273,17 +286,13 @@ main {
 .scene-image img {
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s ease;
 }
 
-/* 사진과 라벨을 포함한 장면 카드에 마우스를 올리면 사진만 살짝 확대 */
-.scene:hover .scene-image img {
-    transform: scale(1.04);
-}
+/* 기존 이미지 확대 호버는 삭제했다.
+   대신 색상 분석이 나타나도록 변경 */
 
 .purple .scene-image img {
     object-position: center 28%;
-    /* 보라색 사진에서 얼굴과 상체가 보이도록 자르기 위치 조절 */
 }
 
 .scene-image h3 {
@@ -294,10 +303,130 @@ main {
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -2px;
+    transition: opacity 0.35s ease;
 }
 
-/* [06] 필름 라벨: 색상 견본 + 이름/코드 + 기록 번호
-   설명을 펼치는 버튼이 아니므로 클릭 동작이나 JavaScript가 없습니다. */
+
+/* [06-1] 이미지 호버 시 색상 분석
+   사진에 마우스를 올리면 대표색과 설명이 나타난다.
+   평소에는 opacity: 0으로 숨겨 둔다. */
+.scene-analysis {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 28px;
+
+    background: linear-gradient(to top,
+            rgba(5, 9, 7, 0.95),
+            rgba(5, 9, 7, 0.74) 57%,
+            rgba(5, 9, 7, 0.1));
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+/* 마우스를 올리면 분석 정보 표시,
+   기존 영문 제목은 숨김 */
+@media (hover: hover) {
+    .scene-image:hover .scene-analysis {
+        opacity: 1;
+    }
+
+    .scene-image:hover h3 {
+        opacity: 0;
+    }
+}
+
+/* 분석 정보 상단 영문 */
+.analysis-label {
+    font-family: "Cousine", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #f2eee4;
+}
+
+/* 대표색 견본과 텍스트를 가로 배치 */
+.analysis-color {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.analysis-swatch {
+    display: block;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid #f2eee4;
+}
+
+.analysis-color-info strong,
+.analysis-color-info span {
+    display: block;
+    color: #fff;
+}
+
+.analysis-color-info strong {
+    font-size: 20px;
+}
+
+.analysis-color-info span {
+    margin-top: 4px;
+    font-family: "Cousine", monospace;
+    font-size: 11px;
+}
+
+.scene-analysis p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #f2eee4;
+}
+
+/* 장면마다 다른 대표색 적용 */
+.teal .analysis-swatch {
+    background-color: #174552;
+}
+
+.emerald .analysis-swatch {
+    background-color: #005c43;
+}
+
+.purple .analysis-swatch {
+    background-color: #605786;
+}
+
+.ivory .analysis-swatch {
+    background-color: #e3e4d8;
+}
+
+.crimson .analysis-swatch {
+    background-color: #b20d32;
+}
+
+.coral .analysis-swatch {
+    background-color: #da6c56;
+}
+
+/* 모바일에는 호버가 없으므로
+   기존 이미지와 아래 설명만 표시 */
+@media (hover: none) {
+    .scene-analysis {
+        display: none;
+    }
+}
+
+
+/* [06-2] 색상 라벨
+   기존에 라벨이 움직이고 배경색이 변하는 호버는 삭제했다.
+   라벨은 항상 동일한 모습으로 유지한다. */
 .film-label {
     display: flex;
     align-items: center;
@@ -308,14 +437,12 @@ main {
     border: 1px solid #174552;
     border-radius: 3px;
     background-color: #101310;
-    transition: background-color 0.2s, color 0.2s, transform 0.3s;
 }
 
 .swatch {
     width: 28px;
     height: 34px;
     flex-shrink: 0;
-    /* 너비가 줄어도 색상 견본은 찌그러지지 않도록 설정 */
     background-color: #174552;
     border: 1px solid transparent;
 }
@@ -344,27 +471,12 @@ main {
     white-space: nowrap;
 }
 
-/* 수업의 :hover는 마우스를 올렸을 때만 적용됩니다.
-   부모 라벨에 마우스를 올리면 안쪽 견본의 테두리도 함께 변경합니다. */
-.film-label:hover .swatch {
-    border-color: currentColor;
-    /* 현재 글자색과 같은 테두리색 */
-}
-
-.film-label:hover {
-    transform: translateY(-3px);
-}
-
-.teal .film-label:hover {
-    background-color: #174552;
-}
-
+/* 라벨은 색상별 테두리와 견본색만 유지 */
 .emerald .film-label {
     border-color: #005c43;
 }
 
-.emerald .swatch,
-.emerald .film-label:hover {
+.emerald .swatch {
     background-color: #005c43;
 }
 
@@ -372,8 +484,7 @@ main {
     border-color: #605786;
 }
 
-.purple .swatch,
-.purple .film-label:hover {
+.purple .swatch {
     background-color: #605786;
 }
 
@@ -381,8 +492,7 @@ main {
     border-color: #e3e4d8;
 }
 
-.ivory .swatch,
-.ivory .film-label:hover {
+.ivory .swatch {
     background-color: #e3e4d8;
 }
 
@@ -390,8 +500,7 @@ main {
     border-color: #b20d32;
 }
 
-.crimson .swatch,
-.crimson .film-label:hover {
+.crimson .swatch {
     background-color: #b20d32;
 }
 
@@ -399,17 +508,11 @@ main {
     border-color: #da6c56;
 }
 
-.coral .swatch,
-.coral .film-label:hover {
+.coral .swatch {
     background-color: #da6c56;
 }
 
-/* 밝은 색 위에서는 어두운 글자로 바꾸어 읽기 쉽게 처리 */
-.ivory .film-label:hover,
-.coral .film-label:hover {
-    color: #101310;
-}
-
+/* 라벨 아래 장면 설명 */
 .scene-note {
     margin-top: 14px;
     min-height: 70px;
@@ -418,7 +521,9 @@ main {
     line-height: 1.7;
 }
 
-/* [07] 색 분석. 리본은 반복 단어 장식이며 실제 정보는 아래 문단에 표시 */
+
+/* [07] READ THE COLORS
+   장면을 바탕으로 색의 관계를 살펴보는 영역 */
 .study {
     padding: 80px 5% 110px;
     background-color: #090e0a;
@@ -495,7 +600,6 @@ main {
 .study-copy {
     flex: 1;
     min-width: 0;
-    /* 긴 리본 글자가 flex 영역을 밀어내지 않도록 처리 */
 }
 
 .study-copy h3 {
@@ -506,9 +610,9 @@ main {
     font-style: italic;
 }
 
+/* 반복 영문 리본 */
 .ribbon {
     overflow: hidden;
-    /* 리본 상자 밖의 반복 영문만 가림 */
     background-color: #174552;
 }
 
@@ -542,7 +646,8 @@ main {
     font-size: 18px;
 }
 
-/* [08] 다섯 대표색. border-radius: 50%로 정사각형을 원형으로 만듭니다. */
+
+/* [08] FIVE SIGNATURES */
 .color-index {
     padding: 72px 5% 80px;
     background-color: #090e0a;
@@ -619,7 +724,8 @@ main {
     font-size: 14px;
 }
 
-/* [09] 푸터. 고정 높이를 쓰지 않아 출처 문장이 잘리지 않게 구성 */
+
+/* [09] FOOTER */
 footer {
     padding: 48px 6% 32px;
     background-color: #b20d32;
@@ -654,11 +760,7 @@ footer h2 {
     transform: translateY(-3px);
 }
 
-/* 표지와 탐색 링크의 애니메이션. @keyframes에 구간별 값을 적고
-   animation으로 재생 시간과 반복 횟수를 지정합니다. */
-
-/* opacity: 투명도, translateY: 위아래 이동. 제목 3줄이 차례로 나타남.
-   backwards는 지연 시간에도 첫 상태를 적용하며, 재생 뒤에는 원래 상태로 돌아옵니다. */
+/* 표지 제목이 순서대로 나타나는 애니메이션 */
 .cover-the,
 .cover-film,
 .cover-color {
@@ -685,9 +787,8 @@ footer h2 {
     }
 }
 
-/* 동일한 단어 묶음 2개를 이어 놓고 정확히 절반만 이동하면 끊김 없이 반복됩니다.
-   max-content는 글자 전체 너비를 유지하는 보조 문법입니다.
-   linear: 일정한 속도 / infinite: 계속 반복 */
+/* 같은 영문을 두 번 이어서
+   리본이 끊김 없이 움직이도록 설정 */
 .ribbon-track {
     display: flex;
     width: max-content;
@@ -699,8 +800,7 @@ footer h2 {
     padding-right: 64px;
 }
 
-
-< !-- 동일한 텍스트를 두 번 배치하여 애니메이션 반복 시 글자가 끊기지 않고 연속적으로 흐르도록 구현 -->@keyframes ribbon-flow {
+@keyframes ribbon-flow {
     from {
         transform: translateX(0);
     }
@@ -710,7 +810,8 @@ footer h2 {
     }
 }
 
-/* 화살표만 한 번 튀어 오릅니다. 링크를 가리키거나 Tab 키로 포커스하면 재생합니다. */
+/* ABOUT의 링크에 마우스를 올리면
+   이동 화살표가 살짝 움직이도록 설정 */
 .number-row strong span {
     display: inline-block;
 }
@@ -737,14 +838,14 @@ a.number-row:focus-visible strong span {
     }
 }
 
-/* 키보드로 이동할 때 현재 선택된 링크를 테두리로 표시합니다. */
+/* 키보드로 링크를 선택했을 때 위치 표시 */
 a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
 }
 
-/* 운영체제에서 움직임 줄이기를 선택한 경우 자동 재생과 움직임을 해제합니다.
-   일반 화면 너비를 검사하는 @media와 같은 형태로 사용자 설정을 검사하는 보조 문법입니다. */
+/* 사용자가 움직임 줄이기를 선택했다면
+   자동으로 움직이는 효과를 해제 */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -759,16 +860,14 @@ a:focus-visible {
         animation: none;
     }
 
-    .scene-image img,
-    .film-label,
+    .scene-analysis,
+    .scene-image h3,
     .study-photo img,
     .color-circle,
     .footer-links a {
         transition: none;
     }
 
-    .scene:hover .scene-image img,
-    .film-label:hover,
     .study-photo:hover img,
     .index-item:hover .color-circle,
     .footer-links a:hover {
@@ -786,12 +885,22 @@ a:focus-visible {
     font-size: 12px;
 }
 
+.footer-info1 {
+    text-align: left;
+}
+
+.footer-info2 {
+    text-align: right;
+}
+
 .footer-info p {
     max-width: 350px;
     font-size: 11px;
 }
 
-/* [10] 태블릿. 수업 예시와 동일하게 @media 안에서 필요한 값만 덮어씁니다. */
+
+/* [10] 태블릿 화면
+   화면 크기에 맞춰 사진과 글자의 크기 조절 */
 @media (min-width: 768px) and (max-width: 1023px) {
     header nav {
         gap: 16px;
@@ -815,6 +924,16 @@ a:focus-visible {
 
     .scene-image h3 {
         font-size: 38px;
+    }
+
+    /* 태블릿에서는 분석 설명을 조금 작게 표시 */
+    .scene-analysis {
+        padding: 18px;
+        gap: 10px;
+    }
+
+    .scene-analysis p {
+        font-size: 12px;
     }
 
     .film-label {
@@ -860,8 +979,10 @@ a:focus-visible {
     }
 }
 
-/* [11] 모바일. 2열을 1열로 바꾸고 글자와 여백을 축소합니다.
-   왼쪽 열의 장면이 먼저 나오고 오른쪽 열의 장면이 이어집니다. */
+
+/* [11] 모바일 화면
+   장면을 2열에서 1열로 변경하고
+   제목과 이미지 크기를 화면에 맞게 조절 */
 @media (max-width: 767px) {
     header {
         display: block;
