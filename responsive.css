@@ -1,0 +1,335 @@
+@media (min-width: 768px) and (max-width: 1023px) {
+    header nav {
+        gap: 16px;
+    }
+
+    .cover-film {
+        font-size: 76px;
+    }
+
+    .cover h1 {
+        font-size: 70px;
+    }
+
+    .archive-column {
+        width: 45%;
+    }
+
+    .scene-image {
+        height: 300px;
+    }
+
+    .scene-image h3 {
+        font-size: 38px;
+    }
+
+    /* 태블릿에서는 분석 설명을 조금 작게 표시 */
+    .scene-analysis {
+        padding: 18px;
+        gap: 10px;
+    }
+
+    .scene-analysis p {
+        font-size: 12px;
+    }
+
+    .film-label {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .note-number {
+        font-size: 8px;
+    }
+
+    .study-heading h2 {
+        font-size: 80px;
+    }
+
+    .study-photo {
+        width: 175px;
+    }
+
+    .study-photo img {
+        height: 175px;
+    }
+
+    .study-copy h3 {
+        font-size: 28px;
+    }
+
+    .study-copy p {
+        font-size: 16px;
+    }
+
+    .ribbon span {
+        font-size: 76px;
+    }
+
+    .index-list {
+        gap: 16px;
+    }
+
+    .color-circle {
+        width: 115px;
+        height: 115px;
+    }
+}
+
+
+/* [11] 모바일 화면
+   장면을 2열에서 1열로 변경하고
+   제목과 이미지 크기를 화면에 맞게 조절 */
+@media (max-width: 767px) {
+    header {
+        display: block;
+        min-height: 0;
+        padding: 20px 6%;
+    }
+
+    header nav {
+        margin-top: 16px;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+
+    .cover {
+        height: auto;
+        min-height: 560px;
+        padding: 30px 6%;
+    }
+
+    .cover-intro {
+        display: block;
+    }
+
+    .cover-intro p {
+        font-size: 12px;
+    }
+
+    .cover-intro p+p {
+        margin-top: 16px;
+    }
+
+    .cover h1 {
+        margin-top: 65px;
+        font-size: 52px;
+        letter-spacing: -2px;
+    }
+
+    .cover-film {
+        margin: 18px 0;
+        font-size: clamp(28px, 9.5vw, 37px);
+        letter-spacing: -2px;
+    }
+
+    .cover-caption {
+        margin-top: 45px;
+        font-size: 9px;
+    }
+
+    .about {
+        padding: 55px 6%;
+    }
+
+    .about h2 {
+        font-size: 34px;
+    }
+
+    .number-row {
+        min-height: 110px;
+        gap: 10px;
+    }
+
+    .number-row h3 {
+        width: 30%;
+        font-size: 12px;
+    }
+
+    .number-row strong {
+        font-size: 48px;
+        letter-spacing: -3px;
+    }
+
+    .number-row strong span {
+        font-size: 18px;
+        margin-left: 4px;
+    }
+
+    .number-row img {
+        width: 70px;
+        height: 48px;
+    }
+
+    .archive {
+        padding: 70px 6%;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .archive h2 {
+        font-size: 46px;
+    }
+
+    .archive-guide {
+        margin-top: 28px;
+    }
+
+    .archive-guide p {
+        font-size: 13px;
+    }
+
+    .archive-grid {
+        display: block;
+    }
+
+    .archive-column {
+        width: 100%;
+    }
+
+    .right-column {
+        padding-top: 0;
+        margin-top: 55px;
+    }
+
+    .archive-word {
+        display: none;
+    }
+
+    .scene {
+        margin-bottom: 55px;
+    }
+
+    .scene-image {
+        height: 300px;
+    }
+
+    .scene-image h3 {
+        font-size: 40px;
+    }
+
+    .film-label {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .note-number {
+        font-size: 8px;
+    }
+
+    .scene-note {
+        min-height: 0;
+        font-size: 14px;
+    }
+
+    .study {
+        padding: 60px 6%;
+    }
+
+    .study-heading {
+        margin-bottom: 60px;
+    }
+
+    .study-heading h2 {
+        font-size: 44px;
+    }
+
+    .study-heading p {
+        font-size: 16px;
+    }
+
+    .study-row {
+        display: block;
+        margin-bottom: 65px;
+    }
+
+    .study-photo {
+        width: 100%;
+        margin-bottom: 24px;
+    }
+
+    .study-photo img {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto;
+    }
+
+    .study-copy h3 {
+        font-size: 25px;
+    }
+
+    .ribbon span {
+        font-size: 68px;
+    }
+
+    .study-copy p {
+        font-size: 15px;
+    }
+
+    .color-index {
+        padding: 50px 6% 65px;
+    }
+
+    .color-index h2 {
+        font-size: 35px;
+        letter-spacing: -1px;
+    }
+
+    .color-index>p {
+        font-size: 14px;
+    }
+
+    .index-list {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 30px 4%;
+    }
+
+    .index-item {
+        flex: none;
+        width: 48%;
+    }
+
+    .color-circle {
+        width: 120px;
+        height: 120px;
+    }
+
+    .color-index .index-note {
+        margin-top: 45px;
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 40px 6% 28px;
+    }
+
+    footer h2 {
+        font-size: 38px;
+        letter-spacing: -2px;
+    }
+
+    .footer-links {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 30px 0;
+    }
+
+    .footer-links a {
+        padding: 12px 16px;
+        font-size: 11px;
+    }
+
+    .footer-info {
+        display: block;
+    }
+
+
+}
