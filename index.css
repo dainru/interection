@@ -44,7 +44,6 @@ p {
    [01] HEADER
 ========================================= */
 
-/* 로고와 메뉴를 양쪽 끝에 배치 */
 header {
     display: flex;
     justify-content: space-between;
@@ -85,17 +84,13 @@ main {
 /* =========================================
    COVER
 ========================================= */
-
 /* 배경 사진 위에 그라디언트 적용 */
 .cover {
     height: 690px;
     padding: 45px 5%;
-
     background-image: linear-gradient(180deg,
             rgba(0, 0, 0, 0.3),
-            rgba(0, 0, 0, 0.6)),
-        url("images/teal.jpg");
-
+            rgba(0, 0, 0, 0.6)), url("images/teal.jpg");
     background-size: cover;
     background-position: center;
 }
@@ -153,7 +148,6 @@ main {
    SECTION HEADING
 ========================================= */
 
-/* 제목과 안내 문구를 양쪽에 배치 */
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -217,12 +211,12 @@ main {
     object-fit: cover;
 }
 
+
 /* =========================================
    [03] SCENES IN COLOR.
    사진을 두 열로 나누고
    오른쪽 열을 내려 엇갈리게 배치
 ========================================= */
-
 
 .archive {
     padding: 110px 5% 120px;
@@ -260,19 +254,20 @@ main {
     position: relative;
 }
 
+/* 오른쪽 사진 열을 아래로 배치 */
 .archive-column {
     width: 41%;
     position: relative;
     z-index: 1;
 }
 
-/* 오른쪽 사진 열을 아래로 배치 */
 .right-column {
     padding-top: 120px;
 }
 
 
 /* =========================================
+   [03] SCENES IN COLOR.
    세로 배경 글씨
 ========================================= */
 
@@ -280,14 +275,11 @@ main {
     position: absolute;
     top: 20%;
     left: 50%;
-
     writing-mode: vertical-rl;
     text-orientation: mixed;
-
     transform: translateX(-50%);
     text-align: left;
     width: max-content;
-
     color: #272d28;
     font-size: 170px;
     font-weight: 900;
@@ -299,7 +291,7 @@ main {
 
 /* =========================================
    [03] SCENES IN COLOR IMAGE
-   사진 위에 그라디언트를 겹쳐 글자가 잘 보이도록 했다. 
+   사진 위에 그라디언트를 겹쳐 글자가 잘 보이도록 했다.
 ========================================= */
 
 .scene {
@@ -321,7 +313,6 @@ main {
     object-fit: cover;
 }
 
-/* 보라색 장면 이미지 위치 조정 */
 .purple .scene-image img {
     object-position: center 28%;
 }
@@ -343,103 +334,100 @@ main {
    [03] SCENES IN COLOR. PC 이미지 호버 분석
 ========================================= */
 
-/* 이미지에 마우스를 올리면
-   대표색과 분석 설명이 나타남 */
-
+/* 분석창을 사진 전체에 겹치고 설명을 아래쪽에 배치 */
 .scene-analysis {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    display: flex;
+    inset: 0;
+    z-index: 2;
+    display: none;
     flex-direction: column;
     justify-content: flex-end;
     gap: 14px;
-    padding: 28px;
+    padding: 24px;
 
     background: linear-gradient(to top,
-            rgba(5, 9, 7, 0.95),
+            rgba(5, 9, 7, 0.97),
             rgba(5, 9, 7, 0.74) 57%,
-            rgba(5, 9, 7, 0.1));
+            rgba(5, 9, 7, 0.12));
 
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease;
 }
 
-/* 마우스를 사용할 수 있는 기기에서만 실행 */
-@media (hover: hover) {
-
-    /* 마우스를 올리면 설명 표시 */
-    .scene-image:hover .scene-analysis {
-        opacity: 1;
-    }
-
-    /* 기존 영문 제목 숨김 */
-    .scene-image:hover h3 {
-        opacity: 0;
-    }
-
-}
-
-
-/* =========================================
-   COLOR ANALYSIS CONTENT
-========================================= */
-
-/* 분석 정보 상단 영문 */
 .analysis-label {
     font-family: "Cousine", monospace;
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 1px;
-    color: #f2eee4;
 }
 
-/* 색상 견본과 설명을 가로 배치 */
 .analysis-color {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
 }
 
 .analysis-swatch {
     display: block;
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
-    border: 1px solid #f2eee4;
-}
-
-.analysis-color-info strong,
-.analysis-color-info span {
-    display: block;
-    color: #fff;
+    border: 1px solid currentColor;
 }
 
 .analysis-color-info strong {
-    font-size: 20px;
+    display: block;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.2;
 }
 
 .analysis-color-info span {
+    display: block;
     margin-top: 4px;
     font-family: "Cousine", monospace;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .scene-analysis p {
     font-size: 14px;
-    line-height: 1.65;
-    color: #f2eee4;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+/* PC에서 사진에 마우스를 올린 동안만 설명 표시 */
+@media (min-width: 1024px) {
+    .scene-analysis {
+        display: flex;
+    }
+
+    .scene-image:hover .scene-analysis {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .scene-image:hover h3 {
+        opacity: 0;
+    }
 }
 
 
 /* =========================================
-   COLOR SWATCHES
+   [03] SCENES IN COLOR MOBILE COLOR DESCRIPTION
 ========================================= */
 
-/* 각 장면마다 다른 대표색 적용 */
+/* 모바일과 태블릿에서는 각 반응형 CSS가 이 설명을 표시 */
+.mobile-color-description {
+    display: none;
+}
+
+
+/* =========================================
+   [03] SCENES IN COLOR.
+   COLOR SWATCHES
+========================================= */
 
 .teal .analysis-swatch {
     background-color: #174552;
@@ -467,27 +455,8 @@ main {
 
 
 /* =========================================
-   터치 기기 호버 비활성화
-========================================= */
-
-/* 마우스 호버가 없는 기기에서는
-   이미지 위 분석 설명을 표시하지 않음 */
-
-@media (hover: none) {
-
-    .scene-analysis {
-        display: none;
-    }
-
-}
-
-
-/* =========================================
    [03] SCENES IN COLOR FILM LABEL
 ========================================= */
-
-/* 색상 정보 박스 */
-/* PC에서는 색상 이름, HEX 코드, 번호 표시 */
 
 .film-label {
     display: flex;
@@ -501,7 +470,6 @@ main {
     background-color: #101310;
 }
 
-/* 대표색 사각형 */
 .swatch {
     width: 28px;
     height: 34px;
@@ -538,8 +506,6 @@ main {
 /* =========================================
    [03] SCENES IN COLOR 색상별 박스 디자인
 ========================================= */
-
-/* TEAL은 기본 film-label 색상 사용 */
 
 .emerald .film-label {
     border-color: #005c43;
@@ -579,23 +545,6 @@ main {
 
 .coral .swatch {
     background-color: #da6c56;
-}
-
-
-/* =========================================
-   [[03] SCENES IN COLOR MOBILE COLOR DESCRIPTION
-   
-========================================= */
-
-/* PC에서는 모바일용 설명을 숨김 */
-/* 모바일과 터치 태블릿에서는
-   각 반응형 CSS 파일에서 display: block 사용 */
-
-/* PC에서는 이미지 호버 설명을 유지하고
-   컬러 박스의 설명은 표시하지 않음 */
-
-.mobile-color-description {
-    display: none;
 }
 
 
@@ -677,8 +626,6 @@ main {
     transform: scale(1.03);
 }
 
-/* 각 색상에 맞게 원형 이미지 테두리 변경 */
-
 .emerald .study-photo img {
     border-color: #005c43;
 }
@@ -737,8 +684,6 @@ main {
     white-space: nowrap;
 }
 
-/* 색상별 리본 배경 */
-
 .emerald .ribbon {
     background-color: #005c43;
 }
@@ -755,6 +700,11 @@ main {
 .crimson .ribbon {
     background-color: #b20d32;
 }
+
+
+/* =========================================
+   [04] READ THE COLORS STUDY COPY
+========================================= */
 
 .study-copy p {
     margin-top: 16px;
@@ -811,7 +761,6 @@ main {
 }
 
 /* 색상별 원형 배경 */
-
 .emerald .color-circle {
     background-color: #005c43;
 }
@@ -850,11 +799,15 @@ main {
 ========================================= */
 
 footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
     padding: 48px 6% 32px;
     background-color: #b20d32;
 }
 
 footer h2 {
+    grid-column: 1 / -1;
     font-size: 63px;
     font-weight: 900;
     line-height: 1.15;
@@ -862,34 +815,25 @@ footer h2 {
 }
 
 .footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    margin-top: 40px;
-    margin-bottom: 40px;
+    display: none;
 }
 
-.footer-links a {
-    padding: 15px 24px;
-    border-radius: 100px;
-    background-color: #090e0a;
-    font-size: 14px;
-    transition: background-color 0.2s, color 0.2s, transform 0.3s;
-}
-
-.footer-links a:hover {
-    background-color: #f2eee4;
-    color: #101310;
-    transform: translateY(-3px);
+.footer-info1,
+.footer-info2 {
+    margin-top: 100px;
+    align-self: end;
+    line-height: 1.4;
 }
 
 .footer-info1 {
     font-size: 8px;
+    grid-column: 1;
     text-align: left;
 }
 
 .footer-info2 {
     font-size: 8px;
+    grid-column: 2;
     text-align: right;
 }
 
@@ -897,9 +841,7 @@ footer h2 {
 /* =========================================
    COVER ANIMATION
 ========================================= */
-
 /* 표지 제목이 순서대로 나타나는 애니메이션 */
-
 .cover-the,
 .cover-film,
 .cover-color {
@@ -915,7 +857,6 @@ footer h2 {
 }
 
 @keyframes fadeIn {
-
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -925,17 +866,13 @@ footer h2 {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 
 /* =========================================
    RIBBON ANIMATION
 ========================================= */
-
-/* 같은 영문을 두 번 이어서
-   끊김 없이 움직이도록 설정 */
-
+/* 같은 영문을 두 번 이어서 끊김 없이 움직이도록 설정 */
 .ribbon-track {
     display: flex;
     width: max-content;
@@ -948,7 +885,6 @@ footer h2 {
 }
 
 @keyframes ribbon-flow {
-
     from {
         transform: translateX(0);
     }
@@ -956,7 +892,6 @@ footer h2 {
     to {
         transform: translateX(-50%);
     }
-
 }
 
 
@@ -964,13 +899,11 @@ footer h2 {
    NUMBER ROW ANIMATION
 ========================================= */
 
-/* ABOUT 링크에 마우스를 올리면
-   이동 화살표가 움직이도록 설정 */
-
 .number-row strong span {
     display: inline-block;
 }
 
+/* ABOUT 링크에 마우스를 올리면 이동 화살표가 움직이도록 설정 */
 a.number-row:hover strong span,
 a.number-row:focus-visible strong span {
     animation: bounce 0.65s ease-in-out;
@@ -991,15 +924,12 @@ a.number-row:focus-visible strong span {
     75% {
         transform: translateY(-2px);
     }
-
 }
 
 
 /* =========================================
    KEYBOARD FOCUS
 ========================================= */
-
-/* 키보드로 링크를 선택했을 때 위치 표시 */
 
 a:focus-visible {
     outline: 2px solid currentColor;
@@ -1011,11 +941,7 @@ a:focus-visible {
    ACCESSIBILITY
 ========================================= */
 
-/* 사용자가 움직임 감소를 설정했을 때
-   애니메이션과 전환 효과 비활성화 */
-
 @media (prefers-reduced-motion: reduce) {
-
     html {
         scroll-behavior: auto;
     }
@@ -1032,15 +958,12 @@ a:focus-visible {
     .scene-analysis,
     .scene-image h3,
     .study-photo img,
-    .color-circle,
-    .footer-links a {
+    .color-circle {
         transition: none;
     }
 
     .study-photo:hover img,
-    .index-item:hover .color-circle,
-    .footer-links a:hover {
+    .index-item:hover .color-circle {
         transform: none;
     }
-
 }

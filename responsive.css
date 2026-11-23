@@ -318,13 +318,6 @@
     }
 
 
-    /* =========================================
-       [04] READ THE COLORS STUDY COPY
-    ========================================= */
-
-    .study-copy h3 {
-        font-size: 25px;
-    }
 
 
     /* =========================================
@@ -340,9 +333,14 @@
     /* =========================================
        [04] READ THE COLORS STUDY COPY
     ========================================= */
+    .study-copy h3 {
+        font-size: 25px;
+        text-align: center;
+    }
 
     .study-copy p {
         font-size: 15px;
+        text-align: center;
     }
 
 
