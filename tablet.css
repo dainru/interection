@@ -1,0 +1,77 @@
+@media (min-width: 768px) and (max-width: 1023px) {
+    header nav {
+        gap: 16px;
+    }
+
+    .cover-film {
+        font-size: 76px;
+    }
+
+    .cover h1 {
+        font-size: 70px;
+    }
+
+    .archive-column {
+        width: 45%;
+    }
+
+    .scene-image {
+        height: 300px;
+    }
+
+    .scene-image h3 {
+        font-size: 38px;
+    }
+
+    /* 태블릿에서는 분석 설명을 조금 작게 표시 */
+    .scene-analysis {
+        padding: 18px;
+        gap: 10px;
+    }
+
+    .scene-analysis p {
+        font-size: 12px;
+    }
+
+    .film-label {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .note-number {
+        font-size: 8px;
+    }
+
+    .study-heading h2 {
+        font-size: 80px;
+    }
+
+    .study-photo {
+        width: 175px;
+    }
+
+    .study-photo img {
+        height: 175px;
+    }
+
+    .study-copy h3 {
+        font-size: 28px;
+    }
+
+    .study-copy p {
+        font-size: 16px;
+    }
+
+    .ribbon span {
+        font-size: 76px;
+    }
+
+    .index-list {
+        gap: 16px;
+    }
+
+    .color-circle {
+        width: 115px;
+        height: 115px;
+    }
+}
