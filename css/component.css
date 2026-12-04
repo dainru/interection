@@ -133,14 +133,6 @@ header nav a {
     pointer-events: none;
 }
 
-.scene {
-    margin-bottom: 90px;
-}
-
-.scene:last-child {
-    margin-bottom: 0;
-}
-
 .scene-image {
     position: relative;
     height: 366px;

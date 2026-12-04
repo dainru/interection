@@ -129,27 +129,22 @@
         font-size: 13px;
     }
 
-    /* 기존 PC 2열을 모바일 1열로 변경 */
+    /* 너비가 좁아지면 장면을 HTML에 적은 순서대로 한 줄에 하나씩 표시한다. */
     .archive-grid {
-        display: block;
-    }
-
-    .archive-column {
-        width: 100%;
-    }
-
-    .right-column {
-        padding-top: 0;
-        margin-top: 55px;
-    }
-
-    /* PC 전용 세로 배경 글씨 숨김 */
-    .archive-word {
-        display: none;
+        row-gap: 55px;
+        padding-bottom: 0;
     }
 
     .scene {
-        margin-bottom: 55px;
+        width: 100%;
+    }
+
+    .scene:nth-of-type(even) {
+        top: 0;
+    }
+
+    .archive-word {
+        display: none;
     }
 
     .scene-image {

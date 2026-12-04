@@ -81,18 +81,24 @@ main {
 
 .archive-grid {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    align-items: flex-start;
+    row-gap: 90px;
     position: relative;
+    padding-bottom: 120px;
 }
 
-.archive-column {
+.scene {
     width: 41%;
+    min-width: 0;
     position: relative;
     z-index: 1;
 }
 
-.right-column {
-    padding-top: 120px;
+/* 짝수 번째 장면을 오른쪽 열에서 120px 내려 엇갈린 배치를 만든다. */
+.scene:nth-of-type(even) {
+    top: 120px;
 }
 
 .archive .section-heading {
