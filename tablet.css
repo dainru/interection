@@ -30,6 +30,10 @@
         width: 45%;
     }
 
+    .archive h2 {
+        font-size: 80px;
+    }
+
     /* 태블릿에서는 컬러 박스 안내 표시 */
     .desktop-guide {
         display: none;
@@ -162,6 +166,10 @@
         height: 115px;
     }
 
+    .color-index h2 {
+        font-size: 65px;
+    }
+
 
     /* =========================================
        [06] FOOTER
@@ -176,9 +184,8 @@
     }
 
     footer h2 {
-        grid-column: 1 / -1;
-        font-size: 52px;
-        letter-spacing: -3px;
+        gfont-size: 80px;
+
     }
 
     /* 사용하지 않는 빈 링크 영역 숨김 */

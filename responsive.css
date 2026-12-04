@@ -129,14 +129,15 @@
     }
 
     .archive h2 {
-        font-size: 46px;
+        font-size: 70px;
     }
 
     .archive-guide {
-        margin-top: 28px;
+        margin-top: 0;
     }
 
     .archive-guide p {
+        margin-top: 24px;
         font-size: 13px;
     }
 
@@ -353,12 +354,13 @@
     }
 
     .color-index h2 {
-        font-size: 35px;
-        letter-spacing: -1px;
+        font-size: 44px;
+
     }
 
     .color-index>p {
-        font-size: 14px;
+        font-size: 16px;
+        top: 0;
     }
 
     /* 5개 원형 색상을 모바일 2열로 배치 */
