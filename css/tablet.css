@@ -8,7 +8,6 @@
         gap: 16px;
     }
 
-
     /* =========================================
        COVER
     ========================================= */
@@ -20,7 +19,6 @@
     .cover h1 {
         font-size: 70px;
     }
-
 
     /* =========================================
        [03] SCENES IN COLOR.
@@ -34,20 +32,6 @@
         font-size: 80px;
     }
 
-    /* 태블릿에서는 컬러 박스 안내 표시 */
-    .desktop-guide {
-        display: none;
-    }
-
-    .mobile-guide {
-        display: block;
-    }
-
-
-    /* =========================================
-       [03] SCENES IN COLOR IMAGE
-    ========================================= */
-
     .scene-image {
         height: 300px;
     }
@@ -56,59 +40,6 @@
         font-size: 38px;
     }
 
-
-    /* =========================================
-       [03] SCENES IN COLOR. PC 이미지 호버 분석
-    ========================================= */
-
-    /* 태블릿에서는 사진 위 분석 설명 숨김 */
-    .scene-analysis {
-        display: none;
-    }
-
-
-    /* =========================================
-       [03] SCENES IN COLOR FILM LABEL
-    ========================================= */
-
-    /* 컬러 박스 안에 설명을 함께 배치 */
-    .film-label {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        padding: 16px;
-        gap: 12px;
-    }
-
-    .color-name {
-        flex: 1;
-    }
-
-    .note-number {
-        font-size: 8px;
-        white-space: nowrap;
-    }
-
-
-    /* =========================================
-       [03] SCENES IN COLOR MOBILE COLOR DESCRIPTION
-    ========================================= */
-
-    /* 6가지 컬러 설명을 항상 표시 */
-    .mobile-color-description {
-        display: block;
-        width: 100%;
-        flex-basis: 100%;
-        margin-top: 6px;
-        padding: 0;
-        border: none;
-        color: #c6cebf;
-        font-size: 12px;
-        line-height: 1.7;
-        word-break: keep-all;
-    }
-
-
     /* =========================================
        [04] READ THE COLORS
     ========================================= */
@@ -116,7 +47,6 @@
     .study-heading h2 {
         font-size: 80px;
     }
-
 
     /* =========================================
        [04] READ THE COLORS 원형 이미지
@@ -130,7 +60,6 @@
         height: 175px;
     }
 
-
     /* =========================================
        [04] READ THE COLORS STUDY COPY
     ========================================= */
@@ -143,7 +72,6 @@
         font-size: 16px;
     }
 
-
     /* =========================================
        [04] READ THE COLORS 리본
     ========================================= */
@@ -151,7 +79,6 @@
     .ribbon span {
         font-size: 76px;
     }
-
 
     /* =========================================
        [05] FIVE SIGNATURES
@@ -169,7 +96,6 @@
     .color-index h2 {
         font-size: 65px;
     }
-
 
     /* =========================================
        [06] FOOTER

@@ -20,7 +20,6 @@
         font-size: 11px;
     }
 
-
     /* =========================================
        COVER
     ========================================= */
@@ -42,10 +41,6 @@
         margin-top: 0;
         position: relative;
         top: 50px;
-    }
-
-    .cover-intro p+p {
-        margin-top: 16px;
     }
 
     /* THE HANDMAIDEN IN COLOR. */
@@ -71,7 +66,6 @@
         margin-top: 0;
         font-size: 9px;
     }
-
 
     /* =========================================
        [02] THE FILM IN NUMBERS
@@ -110,7 +104,6 @@
         height: 48px;
     }
 
-
     /* =========================================
        [03] SCENES IN COLOR.
     ========================================= */
@@ -132,29 +125,9 @@
         font-size: 70px;
     }
 
-    .archive-guide {
-        margin-top: 0;
-    }
-
     .archive-guide p {
-        margin-top: 24px;
         font-size: 13px;
     }
-
-    /* PC용 마우스 호버 안내 숨김 */
-    .desktop-guide {
-        display: none;
-    }
-
-    /* 모바일용 안내 문구 표시 */
-    .mobile-guide {
-        display: block;
-    }
-
-
-    /* =========================================
-       [03] SCENES IN COLOR IMAGE
-    ========================================= */
 
     /* 기존 PC 2열을 모바일 1열로 변경 */
     .archive-grid {
@@ -187,88 +160,9 @@
         font-size: 40px;
     }
 
-
-    /* =========================================
-       [03] SCENES IN COLOR. PC 이미지 호버 분석
-    ========================================= */
-
-    /* 모바일에서는 이미지 위에
-       분석 설명이 나타나지 않도록 설정 */
-
-    .scene-analysis {
-        display: none;
-    }
-
-
-    /* =========================================
-       [03] SCENES IN COLOR FILM LABEL
-    ========================================= */
-
-    /* 기존 색상별 외곽 테두리는 유지 */
-
-    .film-label {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-
-        padding: 16px;
-        gap: 12px;
-    }
-
-    /* 색상 이름과 HEX 코드 */
-    .color-name {
-        flex: 1;
-    }
-
-    /* COLOR NOTE 번호 */
-    .note-number {
-        font-size: 8px;
-        white-space: nowrap;
-    }
-
-
-    /* =========================================
-       [03] SCENES IN COLOR MOBILE COLOR DESCRIPTION
-    ========================================= */
-
-    /* 6개 색상에 공통 적용
-       TEAL / EMERALD / PURPLE
-       IVORY / CRIMSON / CORAL */
-
     .mobile-color-description {
-
-        /* PC에서 숨긴 설명을 모바일에서 표시 */
-        display: block;
-
-        /* 설명을 색상 정보 아래로 배치 */
-        flex-basis: 100%;
-        width: 100%;
-
-        /* 설명과 색상 정보 사이 여백 */
-        margin-top: 6px;
-
-        /* 안쪽 구분선 제거 */
-        padding: 0;
-        border: none;
-
-        /* 설명 글씨 디자인 */
-        color: #c6cebf;
         font-size: 13px;
-        line-height: 1.7;
-        word-break: keep-all;
     }
-
-
-    /* =========================================
-       SCENE NOTE
-    ========================================= */
-
-    /* 기존 별도 장면 설명 */
-    .scene-note {
-        min-height: 0;
-        font-size: 14px;
-    }
-
 
     /* =========================================
        [04] READ THE COLORS
@@ -290,7 +184,6 @@
         font-size: 16px;
     }
 
-
     /* =========================================
        [04] READ THE COLORS STUDY ROW
     ========================================= */
@@ -300,7 +193,6 @@
         display: block;
         margin-bottom: 65px;
     }
-
 
     /* =========================================
        [04] READ THE COLORS 원형 이미지
@@ -318,9 +210,6 @@
         margin: 0 auto;
     }
 
-
-
-
     /* =========================================
        [04] READ THE COLORS 리본
     ========================================= */
@@ -329,7 +218,6 @@
     .ribbon span {
         font-size: 68px;
     }
-
 
     /* =========================================
        [04] READ THE COLORS STUDY COPY
@@ -343,7 +231,6 @@
         font-size: 15px;
         text-align: center;
     }
-
 
     /* =========================================
        [05] FIVE SIGNATURES
@@ -380,8 +267,4 @@
         height: 120px;
     }
 
-    .color-index .index-note {
-        margin-top: 45px;
-        font-size: 12px;
-    }
 }
