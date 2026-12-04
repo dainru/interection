@@ -53,7 +53,7 @@
     /* 제목을 한 줄로 유지하고 작은 화면에서는 글자 크기를 줄인다. */
     .cover-film {
         margin: 18px 0;
-        font-size: min(50px, 12.5vw);
+        font-size: min(50px, calc(20vw - 24px));
         letter-spacing: -2px;
         white-space: nowrap;
     }
@@ -122,7 +122,7 @@
     }
 
     .archive h2 {
-        font-size: min(70px, 17vw);
+        font-size: 70px;
     }
 
     .archive-guide p {

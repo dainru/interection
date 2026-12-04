@@ -32,10 +32,6 @@
         font-size: 80px;
     }
 
-    .archive-word {
-        font-size: min(170px, 17vw);
-    }
-
     .scene-image {
         height: 300px;
     }
@@ -109,7 +105,7 @@
     }
 
     footer h2 {
-        font-size: min(80px, 10vw);
+        font-size: 80px;
     }
 
     .footer-info1,
