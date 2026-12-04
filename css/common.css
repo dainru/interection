@@ -19,6 +19,7 @@ p {
     word-break: keep-all;
 }
 
+/* Tab으로 링크를 이동할 때 테두리를 표시해 현재 선택 위치를 알 수 있게 한다. */
 a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;

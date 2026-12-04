@@ -121,14 +121,16 @@ header nav a {
     position: absolute;
     top: 20%;
     left: 50%;
+    /* 가로 제목과 구분되는 세로 배경 글씨를 오른쪽에서 왼쪽으로 배치한다. */
     writing-mode: vertical-rl;
-    text-orientation: mixed;
     text-align: left;
+    /* 세로 글씨 묶음의 실제 너비를 확보해 중앙 정렬을 유지한다. */
     width: max-content;
     color: #272d28;
     font-size: 170px;
     font-weight: 900;
     letter-spacing: -4px;
+    /* 지정한 줄바꿈만 남기고, 배경 글씨가 카드의 마우스 반응을 가리지 않게 한다. */
     white-space: nowrap;
     pointer-events: none;
 }
@@ -160,7 +162,11 @@ header nav a {
 
 .scene-analysis {
     position: absolute;
-    inset: 0;
+    /* 사진과 같은 크기가 되도록 분석창의 네 가장자리를 맞춘다. */
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 2;
     display: none;
     flex-direction: column;
@@ -173,8 +179,10 @@ header nav a {
             rgba(5, 9, 7, 0.74) 57%,
             rgba(5, 9, 7, 0.12));
 
+    /* 호버 전 설명은 숨기고 투명도를 바꿔 서서히 나타나게 한다. */
     visibility: hidden;
     opacity: 0;
+    /* 분석창이 사진 위에 있어도 사진 영역의 마우스 반응을 유지한다. */
     pointer-events: none;
 }
 
@@ -292,6 +300,7 @@ header nav a {
 }
 
 .note-number {
+    /* COLOR NOTE와 번호를 한 줄에 표시해 라벨 정렬을 유지한다. */
     white-space: nowrap;
 }
 
@@ -408,6 +417,7 @@ header nav a {
     font-family: "Anton", Impact, sans-serif;
     font-size: 100px;
     line-height: 1.35;
+    /* 반복 문구를 한 줄로 이어야 리본이 끊김 없이 움직인다. */
     white-space: nowrap;
 }
 
@@ -505,7 +515,7 @@ footer h2 {
    [03] SCENES IN COLOR.
 ========================================= */
 
-/* 작은 화면과 터치 화면은 이미지 아래 컬러 박스에서 설명을 읽는다. */
+/* 화면이 작거나 주 입력 장치가 호버를 지원하지 않으면 컬러 박스에 설명을 펼친다. */
 @media (max-width: 1023px), (hover: none), (pointer: coarse) {
     .desktop-guide {
         display: none;

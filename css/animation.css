@@ -1,3 +1,4 @@
+/* 메뉴의 내부 링크를 누르면 해당 섹션까지 스크롤이 부드럽게 이어진다. */
 html {
     scroll-behavior: smooth;
 }
@@ -30,6 +31,7 @@ header nav a:hover {
     transition: opacity 0.4s ease;
 }
 
+/* 넓은 화면에서 주 입력 장치가 마우스처럼 호버와 정밀 조작을 지원할 때 적용한다. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
     .scene-analysis {
         display: flex;
@@ -106,6 +108,7 @@ header nav a:hover {
 
 .ribbon-track {
     display: flex;
+    /* 리본 너비를 두 문구 전체 길이로 잡아 -50% 이동이 문구 한 묶음과 같아진다. */
     width: max-content;
     animation: ribbon-flow 25s linear infinite;
 }
@@ -129,6 +132,7 @@ header nav a:hover {
    [02] THE FILM IN NUMBERS
 ========================================= */
 
+/* 마우스나 Tab으로 이동 링크에 도달하면 화살표가 한 번 움직인다. */
 a.number-row:hover strong span,
 a.number-row:focus-visible strong span {
     animation: bounce 0.65s ease-in-out;
@@ -151,6 +155,7 @@ a.number-row:focus-visible strong span {
     }
 }
 
+/* 기기에서 움직임 줄이기를 선택한 경우 스크롤과 반복·등장 효과를 줄인다. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
