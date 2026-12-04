@@ -1,0 +1,187 @@
+/* =========================================
+   [01] HEADER
+========================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100px;
+    padding: 24px 5%;
+    border-bottom: 1px solid #343b34;
+}
+
+header nav {
+    display: flex;
+    gap: 24px;
+}
+
+main {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* =========================================
+   COVER
+========================================= */
+
+.cover {
+    height: 690px;
+    padding: 45px 5%;
+    background-image: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.6)), url("../images/teal.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.cover-intro {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   [02] THE FILM IN NUMBERS
+========================================= */
+
+.about {
+    padding: 76px 6%;
+    background-color: #f7f5ef;
+    color: #222a22;
+}
+
+.number-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    min-height: 129px;
+    border-top: 1px solid #bfc8b8;
+}
+
+.number-row:last-child {
+    border-bottom: 1px solid #bfc8b8;
+}
+
+/* =========================================
+   [03] SCENES IN COLOR.
+========================================= */
+
+.archive {
+    padding: 110px 5% 120px;
+}
+
+.archive-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    row-gap: 90px;
+    position: relative;
+    padding-bottom: 120px;
+}
+
+.scene {
+    width: 41%;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* 짝수 번째 장면을 오른쪽 열에서 120px 내려 엇갈린 배치를 만든다. */
+.scene:nth-of-type(even) {
+    top: 120px;
+}
+
+.archive .section-heading {
+    display: block;
+    text-align: center;
+    margin-bottom: 150px;
+}
+
+/* =========================================
+   [04] READ THE COLORS
+========================================= */
+
+.study {
+    padding: 80px 5% 110px;
+    background-color: #090e0a;
+}
+
+.study-heading {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.study-row {
+    display: flex;
+    align-items: center;
+    gap: 6%;
+    margin-bottom: 72px;
+    min-height: 300px;
+}
+
+.study-row:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   [05] FIVE SIGNATURES
+========================================= */
+
+.color-index {
+    padding: 72px 5% 80px;
+    background-color: #090e0a;
+    text-align: center;
+}
+
+.index-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 38px;
+}
+
+.index-item {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+/* =========================================
+   [06] FOOTER
+========================================= */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0 12px;
+    padding: 48px 6% 32px;
+    background-color: #b20d32;
+}
+
+.footer-info1,
+.footer-info2 {
+    flex: 1;
+    min-width: 0;
+    margin-top: 100px;
+    font-size: 8px;
+    line-height: 1.4;
+}
+
+.footer-info1 {
+    text-align: left;
+}
+
+.footer-info2 {
+    text-align: right;
+}

@@ -1,0 +1,184 @@
+/* 메뉴의 내부 링크를 누르면 해당 섹션까지 스크롤이 부드럽게 이어진다. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================
+   [01] HEADER
+========================================= */
+
+header nav a {
+    transition: color 0.2s;
+}
+
+header nav a:hover {
+    color: #e8b658;
+}
+
+/* =========================================
+   [03] SCENES IN COLOR.
+========================================= */
+
+.archive-word {
+    transform: translateX(-50%);
+}
+
+.scene-image h3 {
+    transition: opacity 0.35s ease;
+}
+
+.scene-analysis {
+    transition: opacity 0.4s ease;
+}
+
+/* 넓은 화면에서 주 입력 장치가 마우스처럼 호버와 정밀 조작을 지원할 때 적용한다. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    .scene-analysis {
+        display: flex;
+    }
+
+    .scene-image:hover .scene-analysis {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .scene-image:hover h3 {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   [04] READ THE COLORS
+========================================= */
+
+.study-photo img {
+    transition: transform 0.4s ease;
+}
+
+.study-photo:hover img {
+    transform: scale(1.03);
+}
+
+/* =========================================
+   [05] FIVE SIGNATURES
+========================================= */
+
+.color-circle {
+    transition: transform 0.4s ease, box-shadow 0.4s;
+}
+
+.index-item:hover .color-circle {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   COVER
+========================================= */
+
+.cover-the,
+.cover-film,
+.cover-color {
+    animation: fadeIn 0.9s ease-out backwards;
+}
+
+.cover-film {
+    animation-delay: 0.15s;
+}
+
+.cover-color {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   [04] READ THE COLORS
+========================================= */
+
+.ribbon-track {
+    display: flex;
+    /* 리본 너비를 두 문구 전체 길이로 잡아 -50% 이동이 문구 한 묶음과 같아진다. */
+    width: max-content;
+    animation: ribbon-flow 25s linear infinite;
+}
+
+.ribbon-track span {
+    flex-shrink: 0;
+    padding-right: 64px;
+}
+
+@keyframes ribbon-flow {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================
+   [02] THE FILM IN NUMBERS
+========================================= */
+
+/* 마우스나 Tab으로 이동 링크에 도달하면 화살표가 한 번 움직인다. */
+a.number-row:hover strong span,
+a.number-row:focus-visible strong span {
+    animation: bounce 0.65s ease-in-out;
+}
+
+@keyframes bounce {
+
+    0%,
+    55%,
+    100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-7px);
+    }
+
+    75% {
+        transform: translateY(-2px);
+    }
+}
+
+/* 기기에서 움직임 줄이기를 선택한 경우 스크롤과 반복·등장 효과를 줄인다. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cover-the,
+    .cover-film,
+    .cover-color,
+    .ribbon-track,
+    a.number-row:hover strong span,
+    a.number-row:focus-visible strong span {
+        animation: none;
+    }
+
+    .scene-analysis,
+    .scene-image h3,
+    .study-photo img,
+    .color-circle {
+        transition: none;
+    }
+
+    .study-photo:hover img,
+    .index-item:hover .color-circle {
+        transform: none;
+    }
+}
