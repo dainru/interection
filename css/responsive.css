@@ -50,10 +50,10 @@
         letter-spacing: -2px;
     }
 
-    /* HANDMAIDEN 글씨 크기 고정 */
+    /* 제목을 한 줄로 유지하고 작은 화면에서는 글자 크기를 줄인다. */
     .cover-film {
         margin: 18px 0;
-        font-size: 50px;
+        font-size: min(50px, 12.5vw);
         letter-spacing: -2px;
         white-space: nowrap;
     }
@@ -122,7 +122,7 @@
     }
 
     .archive h2 {
-        font-size: 70px;
+        font-size: min(70px, 17vw);
     }
 
     .archive-guide p {
@@ -237,7 +237,6 @@
 
     .color-index h2 {
         font-size: 44px;
-
     }
 
     .color-index>p {
@@ -259,7 +258,13 @@
 
     .color-circle {
         width: 120px;
-        height: 120px;
     }
 
+    /* =========================================
+       [06] FOOTER
+    ========================================= */
+
+    footer h2 {
+        font-size: min(63px, 10.5vw);
+    }
 }

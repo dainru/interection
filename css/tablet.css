@@ -32,6 +32,10 @@
         font-size: 80px;
     }
 
+    .archive-word {
+        font-size: min(170px, 17vw);
+    }
+
     .scene-image {
         height: 300px;
     }
@@ -90,7 +94,6 @@
 
     .color-circle {
         width: 115px;
-        height: 115px;
     }
 
     .color-index h2 {
@@ -106,7 +109,7 @@
     }
 
     footer h2 {
-        font-size: 80px;
+        font-size: min(80px, 10vw);
     }
 
     .footer-info1,
