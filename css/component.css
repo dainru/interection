@@ -513,7 +513,7 @@ header nav a {
 ========================================= */
 
 footer h2 {
-    grid-column: 1 / -1;
+    width: 100%;
     font-size: 63px;
     font-weight: 900;
     line-height: 1.15;

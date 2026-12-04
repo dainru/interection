@@ -155,28 +155,27 @@ main {
 ========================================= */
 
 footer {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0 12px;
     padding: 48px 6% 32px;
     background-color: #b20d32;
 }
 
 .footer-info1,
 .footer-info2 {
+    flex: 1;
+    min-width: 0;
     margin-top: 100px;
-    align-self: end;
+    font-size: 8px;
     line-height: 1.4;
 }
 
 .footer-info1 {
-    font-size: 8px;
-    grid-column: 1;
     text-align: left;
 }
 
 .footer-info2 {
-    font-size: 8px;
-    grid-column: 2;
     text-align: right;
 }
